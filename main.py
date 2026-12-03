@@ -47,6 +47,10 @@ def _validate_entry(text: str) -> str:
             f"entry must be {MIN_CHARS}-{MAX_CHARS} characters, "
             f"got {len(text)}"
         )
+    if "  " in text:
+        raise ValueError("entry must not contain double spaces")
+    if not text.endswith("."):
+        raise ValueError("entry must end with a full stop")
     return text
 
 
